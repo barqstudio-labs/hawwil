@@ -1,0 +1,12 @@
+.keyboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: .3rem;
+  border-radius: 5px;
+}
+
+@media (min-aspect-ratio: 1/1) {
+  .keyboard {
+    font-size: 2rem;
+  }
+}

@@ -1,0 +1,82 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  text-align: start;
+  padding: 1rem;
+  background-color: #333;
+  border-radius: 5px;
+  border: 2px solid transparent;
+
+  overflow: hidden;
+}
+.field:has(input:focus) {
+  outline: solid;
+}
+
+.field.active {
+  border-color: #666;
+}
+
+.value {
+  all: unset;
+  appearance: none;
+  font-size: 2rem;
+  max-width: 100%;
+}
+
+.select-container {
+  align-self: flex-start;
+  width: 100%;
+}
+.select {
+  font-size: 1rem;
+  max-width: 100%;
+  width: min-content;
+  white-space: nowrap;
+  margin: -0.5rem -1rem;
+  padding: 0.5rem 1rem;
+}
+
+
+.unit-container {
+  display: flex;
+  align-items: baseline;
+  gap: .5rem;
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+
+.input-value-hidden {
+  visibility: hidden;
+  font-size: 2rem;
+}
+
+.unit {
+  font-size: 1rem;
+}
+
+
+@media (prefers-color-scheme: light) {
+  .field {
+    background-color: #f5f5f5;
+  }
+  .field.active {
+    border-color: #ccc;
+  }
+}
+
+
+@media (min-aspect-ratio: 1/1) {
+  .field {
+    padding: 1.5rem;
+  }
+  .value,
+  .input-value-hidden {
+    font-size: 3rem;
+  }
+  .unit {
+    font-size: 1.5rem;
+  }
+}

@@ -1,0 +1,103 @@
+.about-content {
+
+  padding: 2rem 2rem 0 2rem;
+  text-align: center;
+
+  >h1 {
+    font-size: 2.5rem;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    >sup {
+      font-size: 0.2em;
+    }
+  }
+
+  >.app-icon {
+    width: 8rem;
+  }
+}
+
+.about-dialog {
+  will-change: display, opacity;
+  padding: 0;
+  border-width: 1px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  animation-fill-mode: forwards;
+  animation: fadeOut 0.5s forwards;
+
+  &[open] {
+    animation: fadeIn 0.5s forwards;
+  }
+
+  &::backdrop {
+    backdrop-filter: blur(5px);
+  }
+}
+
+.privacy-policy-details {
+
+  padding-inline: 2rem;
+  margin-block: 1rem;
+
+  >summary {
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  >ul {
+    text-align: start;
+  }
+}
+
+.close-button {
+  display: block;
+  width: 100%;
+}
+
+
+.sparkle {
+  animation: sparkle 5s infinite linear;
+}
+
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    display: block;
+    opacity: 1;
+  }
+
+  to {
+    display: none;
+    opacity: 0;
+  }
+}
+
+@keyframes sparkle {
+  0% {
+    color: #0038a8;
+  }
+
+  33% {
+    color: #9b4f96;
+  }
+
+  66% {
+    color: #d60270;
+  }
+
+  100% {
+    color: #0038a8;
+  }
+}
