@@ -5,7 +5,6 @@ import { useCurrencyRatesContext } from './contexts'
 import ConversionSelector from './components/ConversionSelector'
 import Field from './components/Field'
 import Keyboard from './components/Keyboard'
-import About from './components/About'
 import { getLastConversion, saveConversionPreferences, getConversionPreferences, saveLastConversion, updateUrl } from './utils/preferences'
 import { convert, DecimalSeparator, formatNumber } from './utils/conversion'
 import type { ConversionType, CurrencyType, KeyInfo, RichOption } from './types'
@@ -26,7 +25,6 @@ function App() {
   const [valueTo, setValueTo] = useState<string>('0')
   const [activeField, setActiveField] = useState<'from' | 'to'>('from')
 
-  const [isAboutOpen, setIsAboutOpen] = useState(false)
 
   const { name: currentConversionName, options: currentConversionOptions } = currentConversion
 
@@ -153,9 +151,6 @@ function App() {
     console.log('Preferences updated:', { conversion: currentConversion.name, unitFrom, unitTo })
   }, [currentConversion, unitFrom, unitTo])
 
-  const handleAboutClose = useCallback(() => {
-    setIsAboutOpen(false)
-  }, [])
   //#endregion
 
   //#region Memoized values
@@ -215,7 +210,6 @@ function App() {
             onChange={handleConversionChange}
           />
           <button className={styles['info-button']} onClick={() => i18n.changeLanguage(i18n.language.startsWith('ar') ? 'en' : 'ar')} aria-label="Language">{t('language', { ns: 'common' })}</button>
-          <button className={styles['info-button']} onClick={() => setIsAboutOpen(true)} aria-label={t('about', { ns: 'common' })}>ℹ️</button>
         </div>
         <Field
           className={styles['field-from']}
@@ -250,10 +244,6 @@ function App() {
           configuration={currentConversion.keyboardConfiguration}
         />
       </div>
-      <About
-        isOpen={isAboutOpen}
-        onClose={handleAboutClose}
-      />
     </>
   )
 }
