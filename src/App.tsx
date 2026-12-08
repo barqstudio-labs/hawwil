@@ -51,7 +51,7 @@ function App() {
     } else {
       setValueFrom(convert(valueTo, unitTo, unitFrom, currentConversionName, currencies, currentConversion.keyboardConfiguration?.showChangeSign))
     }
-  }, [activeField, currentConversion.keyboardConfiguration?.showChangeSign, currentConversionName, unitFrom, unitTo, valueFrom, valueTo])
+  }, [activeField, currentConversion.keyboardConfiguration?.showChangeSign, currentConversionName, rates, unitFrom, unitTo, valueFrom, valueTo])
 
   useEffect(() => {
     if (activeField === 'from') {
