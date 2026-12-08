@@ -1,12 +1,21 @@
 .keyboard {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  grid-gap: .3rem;
-  border-radius: 5px;
+  grid-gap: .5rem;
+  border-radius: var(--r-md);
+}
+
+.keyboard button {
+  min-height: 56px;
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
 }
 
 @media (min-aspect-ratio: 1/1) {
   .keyboard {
-    font-size: 2rem;
+    font-size: 1.6rem;
+  }
+  .keyboard button {
+    min-height: 64px;
   }
 }
