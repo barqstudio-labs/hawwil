@@ -18,8 +18,11 @@ function App() {
   const { rates, offline } = useCurrencyRatesContext()
 
   const [currentConversion, setCurrentConversion] = useState<ConversionType>(getLastConversion()!)
-  const [unitFrom, setUnitFrom] = useState(currentConversion.options[0])
-  const [unitTo, setUnitTo] = useState(currentConversion.options[1])
+  // Resolve the saved units before the first paint. Currency has no static options, so waiting for the
+  // effect below painted "USD" in the second field until the rate list settled.
+  const initialPreferences = useMemo(() => getConversionPreferences(currentConversion), [currentConversion])
+  const [unitFrom, setUnitFrom] = useState<string>(() => initialPreferences?.unitFrom ?? currentConversion.options[0])
+  const [unitTo, setUnitTo] = useState<string>(() => initialPreferences?.unitTo ?? currentConversion.options[1])
 
   const [valueFrom, setValueFrom] = useState<string>('0')
   const [valueTo, setValueTo] = useState<string>('0')
