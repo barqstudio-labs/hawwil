@@ -28,5 +28,8 @@
  "privacy 4": "the browser's cache to keep exchange rates.",
  "privacy 5": "a service worker so it works offline.",
  "privacy 6": "The only request that leaves your device is the exchange-rate lookup to open.er-api.com when you open Currency. The values you type are never sent.",
- "privacy 7": "Preferences stay on your device and are cleared when you clear browser data."
+ "privacy 7": "Preferences stay on your device and are cleared when you clear browser data.",
+ "provider label": "Provided by",
+ "rates unavailable": "Exchange rates are not available right now. Open the app once while online to download them.",
+ "rates cached": "You are offline, these are the last saved rates."
 }
