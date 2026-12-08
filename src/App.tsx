@@ -233,13 +233,32 @@ function App() {
       <div
         className={styles.container}
       >
+        <header className={styles.header}>
+          <span className={styles.brand}>
+            <svg className={styles.logo} viewBox="0 0 32 32" width="34" height="34" role="img" aria-label={t('title')}>
+              <defs>
+                <linearGradient id="hawwil-tile" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stopColor="#b07a20" />
+                  <stop offset="1" stopColor="#7c5301" />
+                </linearGradient>
+              </defs>
+              <rect width="32" height="32" rx="9" fill="url(#hawwil-tile)" />
+              <g fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M9.6 12.4h10.4m0 0-2.9-2.9m2.9 2.9-2.9 2.9" />
+                <path d="M22.4 19.6H12m0 0 2.9-2.9M12 19.6l2.9 2.9" />
+              </g>
+            </svg>
+            <h1 className={styles.title}>{t('title')}</h1>
+          </span>
+          <span className={styles.tagline}>{t('description')}</span>
+          <button className={styles['info-button']} onClick={() => i18n.changeLanguage(i18n.language.startsWith('ar') ? 'en' : 'ar')} aria-label="Language">{t('language', { ns: 'common' })}</button>
+        </header>
         <div className={styles['top-bar']}>
           <ConversionSelector
             className={styles['conversion-selector']}
             value={currentConversion}
             onChange={handleConversionChange}
           />
-          <button className={styles['info-button']} onClick={() => i18n.changeLanguage(i18n.language.startsWith('ar') ? 'en' : 'ar')} aria-label="Language">{t('language', { ns: 'common' })}</button>
         </div>
         <Field
           className={styles['field-from']}
