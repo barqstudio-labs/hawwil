@@ -57,8 +57,10 @@
   grid-area: currency-conversion-info;
   display: flex;
   flex-direction: column;
-  color: #666;
-  font-size: .8rem;
+  gap: .15rem;
+  color: #a9b4bd;
+  font-size: .85rem;
+  line-height: 1.6;
 }
 
 .keyboard {
@@ -68,7 +70,7 @@
 
 @media (prefers-color-scheme: light) {
   .currency-conversion-info {
-    color: #ccc;
+    color: #5a6572;
   }
 }
 
