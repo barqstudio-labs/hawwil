@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Trans, useTranslation } from 'react-i18next'
+import { useTranslation } from 'react-i18next'
 import BigNumber from 'bignumber.js'
 import { useCurrencyRatesContext } from './contexts'
 import ConversionSelector from './components/ConversionSelector'
@@ -15,7 +15,7 @@ function App() {
 
   const { t, i18n } = useTranslation(['common', 'units'])
 
-  const { rates } = useCurrencyRatesContext()
+  const { rates, offline } = useCurrencyRatesContext()
 
   const [currentConversion, setCurrentConversion] = useState<ConversionType>(getLastConversion()!)
   const [unitFrom, setUnitFrom] = useState(currentConversion.options[0])
@@ -154,34 +154,55 @@ function App() {
   //#endregion
 
   //#region Memoized values
+  const language = i18n.language?.startsWith('ar') ? 'ar-EG' : 'en-GB'
+
+  const currencyNames = useMemo(() => {
+    try {
+      return new Intl.DisplayNames([language], { type: 'currency' })
+    } catch {
+      return undefined
+    }
+  }, [language])
+
+  const currencyName = useCallback((code: string) => {
+    return currencyNames?.of(code) ?? (currencies as Record<string, CurrencyType>)[code]?.name ?? code
+  }, [currencyNames])
+
   const currencyConversionInfo = useMemo(() => {
 
     if (currentConversionName !== 'currency') return <span />
-    if (!rates) return <span />
-    
+
+    if (!rates) {
+      return <div className={styles['currency-conversion-info']}>
+        <span>{t('rates unavailable')}</span>
+      </div>
+    }
+
+    const rawRate = convert(new BigNumber(1), unitFrom, unitTo, currentConversionName, currencies)
+    const numericRate = Number(String(rawRate).replace(/,/g, ''))
+    const rateText = Number.isFinite(numericRate)
+      ? new Intl.NumberFormat(language, { maximumFractionDigits: 4 }).format(numericRate)
+      : String(rawRate)
+    const dateText = new Date(rates.time_last_update_unix * 1000)
+      .toLocaleString(language, { dateStyle: 'medium', timeStyle: 'short' })
+
     return <div className={styles['currency-conversion-info']}>
+      <span className={styles['rate-line']}>{`1 ${currencyName(unitFrom)} = ${rateText} ${currencyName(unitTo)}`}</span>
+      {offline && <span className={styles['rates-note']}>{t('rates cached')}</span>}
       <span>
-        {t('base rate', {
-          unitFrom,
-          rate: convert(new BigNumber(1), unitFrom, unitTo, currentConversionName, currencies),
-          unitTo
-        })}
+        {t('provider label')}{' '}
+        <a href={`https://${rates.provider}`} target="_blank" rel="noreferrer">{rates.provider}</a>
       </span>
-      <span>
-        <Trans t={t} i18nKey="provider" values={{ provider: rates.provider }}>Provided by <a href={rates.provider}>{rates.provider}</a></Trans>
-      </span>
-      <span>
-        {t('updated', { date: new Date(rates.time_last_update_unix * 1000).toLocaleString() })}
-      </span>
+      <span>{t('updated', { date: dateText })}</span>
     </div>
-  }, [currentConversionName, rates, t, unitFrom, unitTo])
+  }, [currencyName, currentConversionName, language, offline, rates, t, unitFrom, unitTo])
 
   const unitOptions = useMemo<RichOption[]>(() => {
     if (currentConversionName === 'currency') {
-      return Object.entries(currencies).map(([code, data]) => ({ value: code, label: `${data.name}`, symbol: data.symbol }))
+      return Object.entries(currencies).map(([code, data]) => ({ value: code, label: currencyName(code), symbol: data.symbol }))
     }
     return currentConversionOptions.map(option => ({ value: option, label: t(option, { ns: 'units' }) }))
-  }, [currentConversionName, currentConversionOptions, t])
+  }, [currencyName, currentConversionName, currentConversionOptions, t])
 
   const unitFromSymbol = useMemo(() => {
     if (currentConversionName === 'currency' && unitFrom in currencies) {
