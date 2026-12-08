@@ -46,8 +46,8 @@ body{
   overscroll-behavior:none; overflow:hidden;
 }
 h1,h2,h3{ margin:0; line-height:1.35; letter-spacing:0 }
-a{ color:var(--accent-strong); text-decoration:none }
-a:hover{ text-decoration:underline }
+a{ color:var(--accent-strong); text-decoration:underline; text-decoration-color:color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset:3px }
+a:hover{ text-decoration-color:var(--accent) }
 button{
   font:inherit; font-family:inherit;
   border:1px solid var(--line); border-radius:var(--r-md);
