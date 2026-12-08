@@ -165,7 +165,13 @@ function App() {
   }, [language])
 
   const currencyName = useCallback((code: string) => {
-    return currencyNames?.of(code) ?? (currencies as Record<string, CurrencyType>)[code]?.name ?? code
+    try {
+      const localized = currencyNames?.of(code)
+      if (localized) return localized
+    } catch {
+      // Intl rejects a few legacy codes; fall back to the bundled name.
+    }
+    return (currencies as Record<string, CurrencyType>)[code]?.name ?? code
   }, [currencyNames])
 
   const currencyConversionInfo = useMemo(() => {
@@ -183,17 +189,20 @@ function App() {
     const rateText = Number.isFinite(numericRate)
       ? new Intl.NumberFormat(language, { maximumFractionDigits: 4 }).format(numericRate)
       : String(rawRate)
-    const dateText = new Date(rates.time_last_update_unix * 1000)
-      .toLocaleString(language, { dateStyle: 'medium', timeStyle: 'short' })
+    const stamp = Number(rates.time_last_update_unix) * 1000
+    const dateText = Number.isFinite(stamp) && stamp > 0
+      ? new Date(stamp).toLocaleString(language, { dateStyle: 'medium', timeStyle: 'short' })
+      : ''
+    const providerUrl = /^https?:\/\//.test(rates.provider ?? '') ? rates.provider : `https://${rates.provider}`
 
     return <div className={styles['currency-conversion-info']}>
       <span className={styles['rate-line']}>{`1 ${currencyName(unitFrom)} = ${rateText} ${currencyName(unitTo)}`}</span>
       {offline && <span className={styles['rates-note']}>{t('rates cached')}</span>}
       <span>
         {t('provider label')}{' '}
-        <a href={`https://${rates.provider}`} target="_blank" rel="noreferrer">{rates.provider}</a>
+        <a href={providerUrl} target="_blank" rel="noreferrer">{rates.provider}</a>
       </span>
-      <span>{t('updated', { date: dateText })}</span>
+      {dateText && <span>{t('updated', { date: dateText })}</span>}
     </div>
   }, [currencyName, currentConversionName, language, offline, rates, t, unitFrom, unitTo])
 
