@@ -3,19 +3,22 @@
   flex-direction: column;
   gap: .5rem;
   text-align: start;
-  padding: 1rem;
-  background-color: #333;
-  border-radius: 5px;
-  border: 2px solid transparent;
+  padding: 1rem 1.1rem;
+  background-color: var(--surface);
+  border-radius: var(--r-lg);
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow-1);
+  transition: border-color .15s, box-shadow .15s;
 
   overflow: hidden;
 }
 .field:has(input:focus) {
-  outline: solid;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .field.active {
-  border-color: #666;
+  border-color: var(--accent);
 }
 
 .value {
@@ -23,6 +26,8 @@
   appearance: none;
   font-size: 2rem;
   max-width: 100%;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
 }
 
 .select-container {
@@ -55,17 +60,11 @@
 
 .unit {
   font-size: 1rem;
+  color: var(--ink-2);
 }
 
 
-@media (prefers-color-scheme: light) {
-  .field {
-    background-color: #f5f5f5;
-  }
-  .field.active {
-    border-color: #ccc;
-  }
-}
+
 
 
 @media (min-aspect-ratio: 1/1) {
