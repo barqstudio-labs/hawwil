@@ -27,6 +27,24 @@ export default memo(function KeyboardComponent({
     }
   }, [onKeyPress])
 
+  const backspaceIcon = useMemo(() => (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+      style={{ width: '1.5em', height: '1.5em', display: 'block', margin: '0 auto' }}
+    >
+      <path
+        d="M9 5h9.5A2.5 2.5 0 0 1 21 7.5v9a2.5 2.5 0 0 1-2.5 2.5H9L3.2 12.6a.9.9 0 0 1 0-1.2L9 5Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+      <path d="m11.5 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  ), [])
+
   const placeholder = useMemo(() => {
     return <span></span>
   }, [])
@@ -44,10 +62,10 @@ export default memo(function KeyboardComponent({
           key={`${type}-${value}`}
           onClick={handleKeyPress}
           data-index={index}
-        >{label ?? value}</button>
+        >{value === 'backspace' ? backspaceIcon : label ?? value}</button>
       )
     })
-  }, [handleKeyPress, placeholder, showChangeSign, showDecimalSeparator, t])
+  }, [backspaceIcon, handleKeyPress, placeholder, showChangeSign, showDecimalSeparator, t])
 
   const keyboardClassName = useMemo(() => {
     return [
