@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
-      registerType: 'prompt',
+      registerType: 'autoUpdate',
       workbox: {
         globPatterns: ['**/*'],
       },
@@ -55,6 +55,18 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id: string) {
+          if (!id.includes('node_modules')) return
+          if (id.includes('react-dom') || id.includes('react/') || id.includes('/react')) return 'react'
+          if (id.includes('i18next')) return 'i18n'
+          return 'vendor'
+        },
+      },
+    },
+  },
   define: {
     '__APP_VERSION__': JSON.stringify(process.env.npm_package_version),
   },
