@@ -59,7 +59,7 @@ export default memo(function KeyboardComponent({
       return (
         <button
           type="button"
-          aria-label={actualAriaLabel ?? label ?? value}
+          aria-label={isArabicDigits() && actualAriaLabel ? arNum(actualAriaLabel) : (actualAriaLabel ?? label ?? value)}
           key={`${type}-${value}`}
           onClick={handleKeyPress}
           data-index={index}
