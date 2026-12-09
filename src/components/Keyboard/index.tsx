@@ -1,6 +1,7 @@
 import { memo, useCallback, useMemo } from "react"
 import { useTranslation } from "react-i18next"
 import { Keys } from "../../utils/keyboard"
+import { arNum, isArabicDigits } from "../../utils/conversion"
 import type { KeyboardConfiguration, KeyInfo } from "../../types"
 import styles from './Keyboard.module.css'
 
@@ -62,7 +63,7 @@ export default memo(function KeyboardComponent({
           key={`${type}-${value}`}
           onClick={handleKeyPress}
           data-index={index}
-        >{value === 'backspace' ? backspaceIcon : label ?? value}</button>
+        >{value === 'backspace' ? backspaceIcon : isArabicDigits() ? arNum(label ?? value) : (label ?? value)}</button>
       )
     })
   }, [backspaceIcon, handleKeyPress, placeholder, showChangeSign, showDecimalSeparator, t])
