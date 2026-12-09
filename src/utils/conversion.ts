@@ -3,6 +3,17 @@ import { getRates } from "./currency-api"
 import type { ConversionType, CurrencyType } from "../types"
 
 const locale = navigator.language
+
+let arabicDigits = (navigator.language || '').toLowerCase().startsWith('ar')
+
+/** تحويل أرقام الناتج لأرقام عربية لما الواجهة عربية. */
+export const arNum = (v: string | number): string =>
+  String(v).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)])
+
+/** الواجهة تناديها لما تتغير اللغة. */
+export function setArabicDigits(on: boolean): void {
+  arabicDigits = on
+}
 export const DecimalSeparator = (0.1).toLocaleString(locale).replace(/\d/g, '')
 
 BigNumber.config({
@@ -346,6 +357,11 @@ const emptyDecimalsRegex = new RegExp(`${escapedDecimalSeparator}0*$`)
 const MAX_PRECISION = 15
 
 export function formatNumber(value: BigNumber | string, decimalPlaces?: number, allowExpontential: boolean = true): string {
+  const out = formatNumberRaw(value, decimalPlaces, allowExpontential)
+  return arabicDigits ? arNum(out) : out
+}
+
+function formatNumberRaw(value: BigNumber | string, decimalPlaces?: number, allowExpontential: boolean = true): string {
   let append = ''
   if (typeof value === 'string') {
 
