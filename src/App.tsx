@@ -33,10 +33,6 @@ function App() {
 
   //#region Effects
   useEffect(() => {
-    setArabicDigits((i18n.language || '').startsWith('ar'))
-  }, [i18n.language])
-
-  useEffect(() => {
     const preferences = getConversionPreferences(currentConversion)
     if (preferences) {
       const { unitFrom, unitTo } = preferences
@@ -162,6 +158,7 @@ function App() {
 
   //#region Memoized values
   const language = i18n.language?.startsWith('ar') ? 'ar-EG' : 'en-GB'
+  setArabicDigits(language.startsWith('ar'))
 
   const currencyNames = useMemo(() => {
     try {
