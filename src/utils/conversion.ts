@@ -153,11 +153,11 @@ export const Conversions: ConversionsType = {
     'centimeters': new BigNumber(100),
     'meters': new BigNumber(1),
     'kilometers': new BigNumber(0.001),
-    'inches': new BigNumber(39.37008),
-    'feet': new BigNumber(3.28084),
-    'yards': new BigNumber(1.093613),
-    'miles': new BigNumber(0.000621371),
-    'nautical miles': new BigNumber(0.000539957),
+    'inches': new BigNumber('39.37007874015748'),
+    'feet': new BigNumber('3.280839895013123'),
+    'yards': new BigNumber('1.0936132983377078'),
+    'miles': new BigNumber('0.0006213711922373339'),
+    'nautical miles': new BigNumber('0.0005399568034557236'),
     'light years': new BigNumber(1.057e-16),
     'parsecs': new BigNumber(3.24e-17)
   },
@@ -368,7 +368,7 @@ export function parseNumber(value: string): BigNumber {
 const escapedDecimalSeparator = DecimalSeparator.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&')
 const emptyDecimalsRegex = new RegExp(`${escapedDecimalSeparator}0*$`)
 
-const MAX_PRECISION = 15
+const MAX_PRECISION = 6
 
 export function formatNumber(value: BigNumber | string, decimalPlaces?: number, allowExpontential: boolean = true): string {
   let append = ''
