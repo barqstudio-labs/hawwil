@@ -6,7 +6,7 @@ import ConversionSelector from './components/ConversionSelector'
 import Field from './components/Field'
 import Keyboard from './components/Keyboard'
 import { getLastConversion, saveConversionPreferences, getConversionPreferences, saveLastConversion, updateUrl } from './utils/preferences'
-import { convert, DecimalSeparator, formatNumber } from './utils/conversion'
+import { convert, DecimalSeparator, formatNumber, arNum, setArabicDigits } from './utils/conversion'
 import type { ConversionType, CurrencyType, KeyInfo, RichOption } from './types'
 import currencies from './assets/currencies.json'
 import styles from './App.module.css'
@@ -32,6 +32,10 @@ function App() {
   const { name: currentConversionName, options: currentConversionOptions } = currentConversion
 
   //#region Effects
+  useEffect(() => {
+    setArabicDigits((i18n.language || '').startsWith('ar'))
+  }, [i18n.language])
+
   useEffect(() => {
     const preferences = getConversionPreferences(currentConversion)
     if (preferences) {
@@ -168,14 +172,17 @@ function App() {
   }, [language])
 
   const currencyName = useCallback((code: string) => {
+    let name = code
     try {
       const localized = currencyNames?.of(code)
-      if (localized) return localized
+      if (localized) name = localized
+      else name = (currencies as Record<string, CurrencyType>)[code]?.name ?? code
     } catch {
       // Intl rejects a few legacy codes; fall back to the bundled name.
+      name = (currencies as Record<string, CurrencyType>)[code]?.name ?? code
     }
-    return (currencies as Record<string, CurrencyType>)[code]?.name ?? code
-  }, [currencyNames])
+    return language.startsWith('ar') ? arNum(name) : name
+  }, [currencyNames, language])
 
   const currencyConversionInfo = useMemo(() => {
 
@@ -191,7 +198,7 @@ function App() {
     const numericRate = Number(String(rawRate).replace(/,/g, ''))
     const rateText = Number.isFinite(numericRate)
       ? new Intl.NumberFormat(language, { maximumFractionDigits: 4 }).format(numericRate)
-      : String(rawRate)
+      : (language.startsWith('ar') ? arNum(String(rawRate)) : String(rawRate))
     const stamp = Number(rates.time_last_update_unix) * 1000
     const dateText = Number.isFinite(stamp) && stamp > 0
       ? new Date(stamp).toLocaleString(language, { dateStyle: 'medium', timeStyle: 'short' })
@@ -199,7 +206,7 @@ function App() {
     const providerUrl = /^https?:\/\//.test(rates.provider ?? '') ? rates.provider : `https://${rates.provider}`
 
     return <div className={styles['currency-conversion-info']}>
-      <span className={styles['rate-line']}>{`1 ${currencyName(unitFrom)} = ${rateText} ${currencyName(unitTo)}`}</span>
+      <span className={styles['rate-line']}>{`${language.startsWith('ar') ? arNum(1) : '1'} ${currencyName(unitFrom)} = ${rateText} ${currencyName(unitTo)}`}</span>
       {offline && <span className={styles['rates-note']}>{t('rates cached')}</span>}
       <span>
         {t('provider label')}{' '}
