@@ -10,6 +10,17 @@ let arabicDigits = (navigator.language || '').toLowerCase().startsWith('ar')
 export const arNum = (v: string | number): string =>
   String(v).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)])
 
+/** عرض الأرقام العربية كاملة: أرقام + فاصل عشري + فاصل آلاف. */
+export const arNumFull = (v: string | number): string =>
+  arNum(v).replace(/,/g, '٬').replace(/\./g, '٫')
+
+/** إرجاع إدخال المستخدم العربي لأرقام لاتينية عشان الحساب. */
+export const toLatinDigits = (v: string): string =>
+  v.replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+    .replace(/٬/g, ',')
+    .replace(/٫/g, '.')
+
 /** الواجهة تناديها لما تتغير اللغة. */
 export function setArabicDigits(on: boolean): void {
   arabicDigits = on
@@ -395,4 +406,4 @@ export function formatNumber(value: BigNumber | string, decimalPlaces?: number, 
     return trimmed.replace('.', DecimalSeparator) + append
   }
   return value.toFormat() + append
-      }
+}
