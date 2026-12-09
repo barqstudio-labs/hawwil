@@ -2,7 +2,7 @@ import { memo, useCallback, useMemo } from "react"
 import Select from "../Select"
 import type { RichOption } from "../../types"
 import styles from './Field.module.css'
-import { arNum, isArabicDigits } from "../../utils/conversion"
+import { arNumFull, toLatinDigits, isArabicDigits } from "../../utils/conversion"
 
 interface FieldComponentProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange'> {
   value?: string
@@ -44,7 +44,7 @@ export default memo(function FieldComponent({
 
   const handleChange = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
     if (onChange) {
-      onChange(event.target.value)
+      onChange(toLatinDigits(event.target.value))
     }
   }, [onChange])
 
@@ -72,12 +72,12 @@ export default memo(function FieldComponent({
       <input
         aria-label={ariaLabel}
         className={styles['value']}
-        value={value}
+        value={isArabicDigits() && value ? arNumFull(value) : value}
         onChange={handleChange}
         inputMode="none"
       />
       <span className={styles['unit-container']}>
-        <span className={styles['input-value-hidden']}>{isArabicDigits() && value ? arNum(value) : value}</span>
+        <span className={styles['input-value-hidden']}>{isArabicDigits() && value ? arNumFull(value) : value}</span>
         <span className={styles['unit']}>{unit}</span>
       </span>
       <Select
@@ -92,4 +92,4 @@ export default memo(function FieldComponent({
       </Select>
     </div>
   )
-})
+}, () => false)
